@@ -1,0 +1,21 @@
+{
+  "success": "Product added to cart",
+  "info": "Please log in to add items to your cart",
+  "error": "Failed to add item to cart",
+  "buttonText": {
+    "base": "Add to cart",
+    "max": "Maximum in cart",
+    "out": "Out of stock"
+  },
+  "list": {
+    "emptyTitle": "The cart is empty",
+    "emptyButton": "Go to shop"
+  },
+  "summary": {
+    "title": "Order summary",
+    "total": "Total",
+    "empty": "Order summary is empty",
+    "future": "In the future",
+    "button": "Proceed to Checkout"
+  }
+}

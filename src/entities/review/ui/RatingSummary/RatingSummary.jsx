@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import clsx from 'clsx';
 import styles from './RatingSummary.module.scss';
 import ProgressBar from './ProgressBar.jsx';
@@ -5,15 +7,15 @@ import { RATING_LEVELS } from './config.js';
 
 import { Rating } from '@/shared/ui/Rating';
 
-const pluralize = (count) => (count === 1 ? 'review' : 'reviews');
-
 function RatingSummary(props) {
   const { average, total, distribution, className } = props;
+
+  const { t } = useTranslation('product');
 
   if (total === 0) {
     return (
       <div className={clsx(styles.root, className, 'block')}>
-        <p className={styles.empty}>No reviews yet</p>
+        <p className={styles.empty}>{t('reviews.empty')}</p>
       </div>
     );
   }
@@ -28,10 +30,14 @@ function RatingSummary(props) {
         </p>
         <Rating value={average} readOnly isText={false} />
         <p className="p" aria-hidden="true">
-          {total} {pluralize(total)}
+          {total === 1
+            ? t('reviews.count_one', { count: total })
+            : t('reviews.count_other', { count: total })}
         </p>
         <span className="visible-hidden">
-          Rated {average} out of 5, based on {total} {pluralize(total)}
+          {total === 1
+            ? t('reviews.summary_one', { count: total, average })
+            : t('reviews.summary_other', { count: total, average })}
         </span>
       </div>
 
@@ -51,7 +57,9 @@ function RatingSummary(props) {
                 {count}
               </span>
               <span className="visible-hidden">
-                {level} {level === 1 ? 'star' : 'stars'}: {count} {pluralize(count)}
+                {level === 1
+                  ? t('reviews.level_one', { level, count })
+                  : t('reviews.level_other', { level, count })}
               </span>
             </li>
           );

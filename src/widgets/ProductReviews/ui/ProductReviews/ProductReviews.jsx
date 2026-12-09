@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import styles from './ProductReviews.module.scss';
 
 import { AddReviewForm } from '@/features/add-review/ui';
@@ -54,10 +56,12 @@ const REVIEWS_SUMMARY = {
 };
 
 function ProductReviews() {
+  const { t } = useTranslation('product');
+
   return (
     <section className={styles.root}>
       <h2 id="reviews-title" className="visible-hidden">
-        Customer reviews
+        {t('reviews.title')}
       </h2>
 
       <aside className={styles.side}>

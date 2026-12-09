@@ -1,3 +1,3 @@
-import ShopPage from './ShopPage.jsx';
+import { ShopPageAsync } from './ui/ShopPage/ShopPage.async.jsx';
 
-export { ShopPage };
+export { ShopPageAsync as ShopPage };

@@ -1,0 +1,44 @@
+{
+  "hero": {
+    "description": "Handcrafted with soul",
+    "image": "Hero image",
+    "paragraph": "Small-batch wooden objects shaped in Ukraine for meaningful everyday rituals",
+    "button": "Shop now",
+    "scroll": "SCROLL"
+  },
+  "products": {
+    "description": "HANDMADE. HONEST MATERIALS. BUILT TO LAST",
+    "title": "Popular Products",
+    "button": "View all products"
+  },
+  "about": {
+    "description": "ABOUT US",
+    "title": "One craftsman, one workshop, one piece at a time",
+    "paragraphs": {
+      "one": "One workshop, dedicated craftsmanship, one piece at a time Our journey began with a deep respect for the craft and woodworking traditions passed down through generations. In 2012, we opened our workshop in Kyiv — a place where every piece is shaped by hand, carefully sanded, and finished with natural oil",
+      "two": "We work with oak, walnut, ash, pine, cedar, cherry, and maple — all sourced from sustainable Ukrainian forests. No mass production, no shortcuts. Just wood, tools, and time"
+    },
+    "stats": {
+      "year": "Years of experience",
+      "sold": "Handmade items sold",
+      "used": "Wood species used"
+    },
+    "badge": "HANDMADE"
+  },
+  "order": {
+    "description": "FIND US",
+    "title": "Order something one of a kind",
+    "form": {
+      "title": "Tell us about your piece",
+      "description": {
+        "placeholder": "I want...",
+        "label": "Describe your idea",
+        "hint": "Size, wood, engraving, deadline: whatever you can share"
+      },
+      "button": {
+        "text": "Send request",
+        "loading": "Sending..."
+      }
+    }
+  }
+}

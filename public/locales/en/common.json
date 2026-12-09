@@ -1,0 +1,75 @@
+{
+  "loading": "Loading user session",
+  "placeholders": {
+    "firstName": "Taras",
+    "lastName": "Shevchenko",
+    "email": "tarasshevchenko@gmail.com",
+    "password": "••••••••"
+  },
+  "yourFirstName": "Your first name",
+  "yourLastName": "Your last name",
+  "navigation": {
+    "home": "Home",
+    "shop": "Shop",
+    "about": "About",
+    "own": "Own",
+    "label": "Navigation"
+  },
+  "labels": {
+    "email": "Email",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name"
+  },
+  "footer": {
+    "description": "Handcrafted wooden goods made with care in a small Kyiv workshop. Each piece is unique",
+    "copyright": "© 2026 Wood&Plywood. All rights reserved",
+    "made": "Made with ♥ in Ukraine"
+  },
+  "ui": {
+    "input": {
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "clearSearch": "Clear search"
+    },
+    "modal": {
+      "close": "Close dialog"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}"
+    },
+    "counter": {
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity"
+    },
+    "rating": {
+      "label": "Rating of {{value}} out of {{max}}",
+      "legend": "Rating"
+    },
+    "rangeSlider": {
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "value": "Value"
+    },
+    "toast": {
+      "close": "Close"
+    },
+    "theme": {
+      "toggle": "Toggle theme"
+    },
+    "language": {
+      "switchTo": "Switch language to {{language}}"
+    },
+    "quickMenu": {
+      "open": "Open quick menu",
+      "close": "Close quick menu"
+    }
+  },
+  "actions": {
+    "signOut": "Sign out",
+    "cancel": "Cancel"
+  }
+}

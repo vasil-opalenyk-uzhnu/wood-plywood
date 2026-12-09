@@ -1,3 +1,3 @@
-import RegisterPage from './ui/RegisterPage/RegisterPage.jsx';
+import { RegisterPageAsync } from './ui/RegisterPage/RegisterPage.async.jsx';
 
-export { RegisterPage };
+export { RegisterPageAsync as RegisterPage };
