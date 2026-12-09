@@ -1,3 +1,3 @@
-import HomePage from './HomePage.jsx';
+import { HomePageAsync } from './ui/HomePage/HomePage.async.jsx';
 
-export { HomePage };
+export { HomePageAsync as HomePage };

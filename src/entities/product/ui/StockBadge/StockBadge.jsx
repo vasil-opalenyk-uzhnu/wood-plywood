@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import styles from './StockBadge.module.scss';
 import clsx from 'clsx';
 import { getStatus } from './get-status.js';
@@ -11,15 +13,16 @@ function StockBadge(props) {
     className,
   } = props;
 
+  const { t } = useTranslation('product');
   const status = getStatus(quantity, lowStockThreshold);
 
   return (
     <span
       className={clsx(styles.root, className, styles[variant])}
-      aria-label={`Product status: ${status.label}`}
+      aria-label={t('stock.status', { status: status.label })}
     >
       <span className={styles.text} style={{ color: status.colorClass }}>
-        {status.label}
+        {t(`stock.${status.label}`)}
       </span>
     </span>
   );

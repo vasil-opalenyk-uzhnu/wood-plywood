@@ -1,0 +1,20 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+
+  &:not(:last-child) {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.empty {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  @include flex-center;
+}

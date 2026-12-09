@@ -1,56 +1,63 @@
-import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import styles from './RegisterForm.module.scss';
 
+import { useRegisterForm } from './useRegisterForm/useRegisterForm.js';
+
 import { Input, InputPassword } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
+import { AppRoutes, routePaths } from '@/shared/config';
+import { useFieldError } from '@/shared/lib/i18n';
+import { useLocalizedRoutePath } from '@/shared/lib/routing';
 
 function RegisterForm() {
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { t } = useTranslation(['auth', 'common']);
+  const getLocalizedPath = useLocalizedRoutePath();
+  const fieldError = useFieldError();
+  const { errors, isPending, register, handleSubmit } = useRegisterForm();
 
   return (
-    <form className={styles.root}>
-      <h3>Create an account</h3>
+    <form className={styles.root} onSubmit={handleSubmit}>
+      <h3>{t('createAccount')}</h3>
       <p className="p">
-        Already have an account?{' '}
-        <Link to="/login" className="link">
-          Log in
+        {t('register.haveAccount')}{' '}
+        <Link to={getLocalizedPath(routePaths[AppRoutes.LOGIN])} className="link">
+          {t('register.logIn')}
         </Link>
       </p>
       <Input
-        label="First mame"
+        label={t('common:labels.firstName')}
         required
-        placeholder="Taras"
-        value={firstName}
-        onChange={(e) => setFirstName(e.target.value)}
+        placeholder={t('common:placeholders.firstName')}
+        {...register('firstName')}
+        error={fieldError(errors.firstName)}
       />
       <Input
-        label="Last mame"
+        label={t('common:labels.lastName')}
         required
-        placeholder="Shevchenko"
-        value={lastName}
-        onChange={(e) => setLastName(e.target.value)}
+        placeholder={t('common:placeholders.lastName')}
+        {...register('lastName')}
+        error={fieldError(errors.lastName)}
       />
       <Input
-        label="Email"
+        label={t('common:labels.email')}
         required
-        placeholder="your@gmail.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        placeholder={t('common:placeholders.email')}
+        {...register('email')}
+        error={fieldError(errors.email)}
       />
       <InputPassword
-        label="Password"
+        label={t('common:labels.password')}
         required
-        placeholder="••••••••"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        placeholder={t('common:placeholders.password')}
+        {...register('password')}
+        error={fieldError(errors.password)}
       />
-      <a href="https://google.com">Forgot password?</a>
-      <Button size="small" type="submit" fullWidth>
-        Create account
+      <Link to={getLocalizedPath(routePaths[AppRoutes.FORGOT_PASSWORD])}>
+        {t('login.forgotPassword')}
+      </Link>
+      <Button size="small" type="submit" fullWidth loading={isPending}>
+        {t('register.submit')}
       </Button>
     </form>
   );

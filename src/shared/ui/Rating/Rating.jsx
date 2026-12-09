@@ -13,6 +13,7 @@ import {
 function Rating(props) {
   const {
     onChange,
+    label,
     value = DEFAULT_RATING_VALUE,
     count = DEFAULT_RATING_COUNT,
     max = DEFAULT_RATING_MAX,
@@ -29,7 +30,11 @@ function Rating(props) {
 
     return (
       <div className={clsx(styles.rating, styles[size])}>
-        <ul className={styles.stars} role="img" aria-label={`Rating of ${realValue} out of ${max}`}>
+        <ul
+          className={styles.stars}
+          role="img"
+          aria-label={typeof label === 'function' ? label(realValue, max) : label}
+        >
           {Array.from({ length: Math.ceil(realValue) }, (_, i) => (
             <li
               key={i}
@@ -53,7 +58,7 @@ function Rating(props) {
 
   return (
     <fieldset className={clsx(styles.rating, styles[size])} onMouseLeave={() => setHover(0)}>
-      <legend className="visible-hidden">Rating</legend>
+      <legend className="visible-hidden">{typeof label === 'function' ? label() : label}</legend>
       <ul className={styles.stars}>
         {Array.from({ length: max }, (_, i) => {
           const n = i + 1;

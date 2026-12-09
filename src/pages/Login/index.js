@@ -1,3 +1,3 @@
-import LoginPage from './ui/LoginPage/LoginPage.jsx';
+import { LoginPageAsync } from './ui/LoginPage/LoginPage.async.jsx';
 
-export { LoginPage };
+export { LoginPageAsync as LoginPage };
