@@ -1,7 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { userApi } from '../api/userApi.js';
-import { toast } from '@/shared/lib/notifications/index.js';
+import { extractApiErrorMessage } from '@/shared/lib/errors';
+import { toast } from '@/shared/lib/notifications';
 
 export const useUpdate = () => {
   const queryClient = useQueryClient();
@@ -12,7 +13,7 @@ export const useUpdate = () => {
       queryClient.invalidateQueries({ queryKey: ['user'] });
     },
     onError: (e) => {
-      toast.error(e.response?.data?.error?.message || e.message, { id: 'user-update-error' });
+      toast.error(extractApiErrorMessage(e), { id: 'user-update-error' });
     },
   });
 };

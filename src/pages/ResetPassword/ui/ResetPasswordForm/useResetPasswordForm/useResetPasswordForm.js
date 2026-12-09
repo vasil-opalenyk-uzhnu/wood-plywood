@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -9,9 +10,11 @@ import { resetPasswordApi } from '../../../api/resetPasswordApi.js';
 
 import { useLocalizedRoutePath } from '@/shared/lib/routing';
 import { AppRoutes, routePaths } from '@/shared/config';
+import { extractApiErrorMessage } from '@/shared/lib/errors';
 import { toast } from '@/shared/lib/notifications';
 
 export const useResetPasswordForm = () => {
+  const { t } = useTranslation('auth');
   const navigate = useNavigate();
   const getLocalizedRoutePath = useLocalizedRoutePath();
   const [searchParams] = useSearchParams();
@@ -30,12 +33,12 @@ export const useResetPasswordForm = () => {
     mutationFn: resetPasswordApi.reset,
     enabled: !searchParams.has('token'),
     onSuccess: () => {
-      toast.success('Password change successfully', { id: 'reset-password-success' });
+      toast.success(t('resetPassword.success'), { id: 'reset-password-success' });
       reset();
       navigate(getLocalizedRoutePath(routePaths[AppRoutes.LOGIN]), { replace: true });
     },
     onError: (e) => {
-      toast.error(e.response?.data?.error?.message || e.message, { id: 'reset-password-error' });
+      toast.error(extractApiErrorMessage(e), { id: 'reset-password-error' });
     },
   });
 

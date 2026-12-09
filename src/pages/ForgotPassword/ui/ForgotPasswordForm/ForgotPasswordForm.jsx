@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import styles from './ForgotPasswordForm.module.scss';
 import clsx from 'clsx';
 
@@ -5,29 +7,32 @@ import { useForgotPasswordForm } from './useForgotPasswordForm/useForgotPassword
 
 import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
+import { useFieldError } from '@/shared/lib/i18n';
 
 function ForgotPasswordForm() {
+  const { t } = useTranslation(['auth', 'common']);
+  const fieldError = useFieldError();
   const { errors, isPending, isSuccess, register, handleSubmit } = useForgotPasswordForm();
 
   return (
     <>
       {!isSuccess ? (
         <form className={clsx(styles.root, 'block')} onSubmit={handleSubmit}>
-          <h3>Forgot password</h3>
-          <p className="p">We will send a message to your email inbox.</p>
+          <h3>{t('forgotPassword.title')}</h3>
+          <p className="p">{t('forgotPassword.description')}</p>
           <Input
-            label="Email"
+            label={t('common:labels.email')}
             required
-            placeholder="tarashevchenko@gmail.com"
+            placeholder={t('common:placeholders.email')}
             {...register('email')}
-            error={errors.email?.message}
+            error={fieldError(errors.email)}
           />
           <Button size="small" type="submit" fullWidth loading={isPending}>
-            submit
+            {t('forgotPassword.submit')}
           </Button>
         </form>
       ) : (
-        <div>Check your mailbox</div>
+        <div>{t('forgotPassword.checkMailbox')}</div>
       )}
     </>
   );

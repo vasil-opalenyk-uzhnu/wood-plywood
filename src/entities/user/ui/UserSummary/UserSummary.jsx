@@ -1,9 +1,12 @@
+import { useTranslation } from 'react-i18next';
+
 import styles from './UserSummary.module.scss';
 import clsx from 'clsx';
 
 import { Avatar } from '@/shared/ui/Avatar';
 
 function UserSummary({ user, actions, uploading }) {
+  const { t } = useTranslation('profile');
   const name = `${user.firstName} ${user.lastName}`;
 
   return (
@@ -13,7 +16,7 @@ function UserSummary({ user, actions, uploading }) {
       <p>{user.email}</p>
       <div className={styles.badges}>
         <span className={styles.badge}>
-          <span>{user.provider}</span>
+          <span>{t(`summary.providers.${user.provider}`, { defaultValue: user.provider })}</span>
         </span>
         <span
           className={clsx(styles.badge, {
@@ -21,11 +24,11 @@ function UserSummary({ user, actions, uploading }) {
             [styles.error]: user.status !== 'active',
           })}
         >
-          <span>{user.status === 'active' ? 'verified' : 'not verified'}</span>
+          <span>{user.status === 'active' ? t('summary.verified') : t('summary.notVerified')}</span>
         </span>
       </div>
       {actions}
-      <p>JPG, PNG or WebP. Square images look best.</p>
+      <p>{t('summary.hint')}</p>
     </div>
   );
 }

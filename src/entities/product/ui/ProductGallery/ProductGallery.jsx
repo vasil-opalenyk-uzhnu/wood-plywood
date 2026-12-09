@@ -1,83 +1,64 @@
 import { useState } from 'react';
+
 import clsx from 'clsx';
+import { Swiper, SwiperSlide } from 'swiper/react';
+
+import 'swiper/css';
+
 import styles from './ProductGallery.module.scss';
-import { DEFAULT_GALLERY_INDEX, DEFAULT_GALLERY_ZOOM_LABEL } from './config.js';
+
+import GalleryControls from './GalleryControls.jsx';
 
 import { Icon } from '@/shared/ui/icon';
-import { Modal } from '@/shared/ui/modal';
 
 function ProductGallery(props) {
-  const {
-    images,
-    title,
-    className,
-    defaultIndex = DEFAULT_GALLERY_INDEX,
-    zoomLabel = DEFAULT_GALLERY_ZOOM_LABEL,
-    ...rest
-  } = props;
+  const { images = [], title, className, defaultIndex = 0, ...rest } = props;
 
-  const [activeIndex, setActiveIndex] = useState(defaultIndex);
-  const [isZoomed, setZoomed] = useState(false);
+  const hasImages = images.length > 0;
+  const hasMultipleImages = images.length > 1;
 
-  if (!images?.length) return null;
+  const initialIndex = Math.min(Math.max(defaultIndex, 0), images.length - 1);
 
-  const current = images[activeIndex] ?? images[0];
-  const hasThumbs = images.length > 1;
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
 
-  const handleZoomOpen = () => setZoomed(true);
-  const handleZoomClose = () => setZoomed(false);
+  const renderImage = (image, index = 0) => (
+    <img
+      className={styles.photo}
+      src={image.url}
+      alt={image.alt || title || ''}
+      loading={index === initialIndex ? 'eager' : 'lazy'}
+      fetchPriority={index === initialIndex ? 'high' : 'auto'}
+    />
+  );
 
   return (
-    <div
-      className={clsx(styles.root, className, {
-        [styles.multiple]: hasThumbs,
-      })}
-      {...rest}
-    >
-      {hasThumbs && (
-        <div className={styles.thumbs}>
-          <ul className={styles.list}>
-            {images.map((image, i) => {
-              const isActive = i === activeIndex;
-
-              return (
-                <li key={image.id} className={styles.item}>
-                  <button
-                    type="button"
-                    className={clsx(styles.thumb, {
-                      [styles.active]: isActive,
-                    })}
-                    onClick={() => setActiveIndex(i)}
-                    aria-label={`Show image ${i + 1} of ${images.length}`}
-                    aria-current={isActive || undefined}
-                  >
-                    <img
-                      className={styles.preview}
-                      src={image.thumb ?? image.src}
-                      alt=""
-                      loading="lazy"
-                    />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
+    <div className={clsx(styles.root, className)} {...rest}>
       <div className={styles.main}>
-        <button type="button" className={styles.trigger} onClick={handleZoomOpen}>
-          <img className={styles.photo} src={current.src} alt={current.alt} fetchPriority="high" />
-          <span className={styles.hint}>
-            <Icon width={16} height={16} name="zoom-in" />
-            {zoomLabel}
-          </span>
-        </button>
-      </div>
+        {!hasImages && (
+          <div className={styles.empty}>
+            <Icon name="camera-off" width={64} height={64} />
+          </div>
+        )}
 
-      <Modal open={isZoomed} onClose={handleZoomClose} title={title ?? current.alt} size="large">
-        <img className={styles.zoom} src={current.src} alt={current.alt} />
-      </Modal>
+        {hasImages && !hasMultipleImages && renderImage(images[0])}
+
+        {hasMultipleImages && (
+          <Swiper
+            className={styles.swiper}
+            initialSlide={initialIndex}
+            loop
+            onSlideChange={(swiper) => {
+              setActiveIndex(swiper.realIndex);
+            }}
+          >
+            {images.map((image, index) => (
+              <SwiperSlide key={image.id}>{renderImage(image, index)}</SwiperSlide>
+            ))}
+
+            <GalleryControls images={images} activeIndex={activeIndex} />
+          </Swiper>
+        )}
+      </div>
     </div>
   );
 }

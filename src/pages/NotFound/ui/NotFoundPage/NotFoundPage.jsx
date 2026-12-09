@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
 
 import clsx from 'clsx';
 import styles from './NotFoundPage.module.scss';
@@ -8,6 +9,7 @@ import { Button } from '@/shared/ui/Button';
 import { useLocalizedRoutePath } from '@/shared/lib/routing';
 
 function NotFoundPage() {
+  const { t } = useTranslation('notFound');
   const getLocalizedPath = useLocalizedRoutePath();
   const navigate = useNavigate();
 
@@ -19,15 +21,12 @@ function NotFoundPage() {
     <main>
       <section className={clsx(styles.container, 'container')}>
         <div className={styles.up}>
-          <p className="p p--primary">LOST IN THE GRAIN</p>
+          <p className="p p--primary">{t('tagline')}</p>
           <h1 className={styles.title}>404</h1>
-          <h2>This page is still in the workshop.</h2>
-          <p className={styles.description}>
-            The page you’re looking for may have moved or no longer exists. Let’s find you something
-            made to last.
-          </p>
+          <h2>{t('heading')}</h2>
+          <p className={styles.description}>{t('description')}</p>
         </div>
-        <Button onClick={goBack}>Go home</Button>
+        <Button onClick={goBack}>{t('button')}</Button>
       </section>
     </main>
   );

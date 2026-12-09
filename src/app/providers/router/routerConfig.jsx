@@ -6,6 +6,7 @@ import { RegisterPage } from '@/pages/Register';
 import { ShopPage } from '@/pages/Shop';
 import { ProductPage } from '@/pages/Product';
 import { ProfilePage } from '@/pages/Profile';
+import { CartPage } from '@/pages/Cart';
 import { VerifyEmailPage } from '@/pages/VerifyEmail';
 import { ForgotPasswordPage } from '@/pages/ForgotPassword';
 import { ResetPasswordPage } from '@/pages/ResetPassword';
@@ -17,6 +18,7 @@ export const routeConfig = [
   {
     path: routePaths[AppRoutes.HOME],
     element: <HomePage />,
+    isFullScreenLoader: true,
   },
   {
     path: routePaths[AppRoutes.LOGIN],
@@ -51,18 +53,28 @@ export const routeConfig = [
   {
     path: routePaths[AppRoutes.SHOP],
     element: <ShopPage />,
+    isFullScreenLoader: true,
   },
   {
     path: routePaths[AppRoutes.PRODUCT],
     element: <ProductPage />,
+    isFullScreenLoader: true,
   },
   {
     path: routePaths[AppRoutes.PROFILE],
     element: <ProfilePage />,
     requiresAuth: true,
+    isFullScreenLoader: true,
+  },
+  {
+    path: routePaths[AppRoutes.CART],
+    element: <CartPage />,
+    requiresAuth: true,
+    isFullScreenLoader: true,
   },
   {
     path: routePaths[AppRoutes.NOT_FOUND],
     element: <NotFoundPage />,
+    isFullScreenLoader: true,
   },
 ];

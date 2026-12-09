@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import styles from './SessionCard.module.scss';
 
 import { BROWSER_ICONS, DEVICE_ICONS, FALLBACK_ICON, UNKNOWN } from './config.js';
@@ -7,11 +9,13 @@ import { Icon } from '@/shared/ui/Icon';
 
 const isKnown = (value) => Boolean(value) && value !== UNKNOWN;
 
-const getTitle = ({ browser, os, device }) => {
-  if (isKnown(browser) && isKnown(os)) return `${browser} on ${os}`;
+const getTitle = ({ browser, os, device }, t) => {
+  if (isKnown(browser) && isKnown(os)) return t('sessions.browserOnOs', { browser, os });
   if (isKnown(browser)) return browser;
   if (isKnown(os)) return os;
-  return `${device} device`;
+  return t('sessions.device', {
+    device: t(`sessions.deviceTypes.${device?.toLowerCase()}`, { defaultValue: device }),
+  });
 };
 
 const getIcon = ({ browser, device }) => {
@@ -19,6 +23,8 @@ const getIcon = ({ browser, device }) => {
 };
 
 function SessionCard({ session, action }) {
+  const { t, i18n } = useTranslation('profile');
+
   return (
     <div className={styles.root}>
       <div className={styles.icon}>
@@ -26,10 +32,10 @@ function SessionCard({ session, action }) {
       </div>
       <div className={styles.info}>
         <div className={styles.title}>
-          <h3>{getTitle(session)}</h3>
-          {session.isCurrent && <span className={styles.badge}>This device</span>}
+          <h3>{getTitle(session, t)}</h3>
+          {session.isCurrent && <span className={styles.badge}>{t('sessions.thisDevice')}</span>}
         </div>
-        <p>{formatLastActive(session.lastActiveAt)}</p>
+        <p>{formatLastActive(session.lastActiveAt, t, i18n.language)}</p>
       </div>
       {action}
     </div>

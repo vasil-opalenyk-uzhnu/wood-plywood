@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import styles from './ChangeProfileForm.module.scss';
 
@@ -5,35 +6,38 @@ import { useChangeProfileForm } from './useChangeProfileForm/useChangeProfileFor
 
 import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
+import { useFieldError } from '@/shared/lib/i18n';
 
 function ChangeProfileForm() {
+  const { t } = useTranslation(['profile', 'common']);
+  const fieldError = useFieldError();
   const { isChanging, isPending, errors, register, setIsChanging, reset, handleSubmit } =
     useChangeProfileForm();
 
   return (
     <form className={clsx(styles.root, 'block')} onSubmit={handleSubmit}>
-      <h3>Personal information</h3>
-      <p>Keep your contact details up to date.</p>
+      <h3>{t('form.title')}</h3>
+      <p>{t('form.description')}</p>
       <Input
-        label="First name"
+        label={t('common:labels.firstName')}
         required
         readOnly={!isChanging}
-        placeholder="Your first name"
+        placeholder={t('common:yourFirstName')}
         {...register('firstName')}
-        error={errors.firstName?.message}
+        error={fieldError(errors.firstName)}
       />
       <Input
-        label="Last name"
+        label={t('common:labels.lastName')}
         required
         readOnly={!isChanging}
-        placeholder="Your last name"
+        placeholder={t('common:yourLastName')}
         {...register('lastName')}
-        error={errors.lastName?.message}
+        error={fieldError(errors.lastName)}
       />
       {isChanging ? (
         <div>
           <Button type="submit" size="small" loading={isPending}>
-            Save changes
+            {t('form.save')}
           </Button>
           <Button
             onClick={() => {
@@ -43,7 +47,7 @@ function ChangeProfileForm() {
             variant="transparent"
             size="small"
           >
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
         </div>
       ) : (
@@ -54,7 +58,7 @@ function ChangeProfileForm() {
           variant="secondary"
           size="small"
         >
-          Change Profile
+          {t('form.change')}
         </Button>
       )}
     </form>

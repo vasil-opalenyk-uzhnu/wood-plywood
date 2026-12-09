@@ -12,5 +12,6 @@ export const useMe = () => {
     queryKey: ['user'],
     enabled: isAuthenticated,
     retry: true,
+    staleTime: 1000 * 60 * 5,
   });
 };

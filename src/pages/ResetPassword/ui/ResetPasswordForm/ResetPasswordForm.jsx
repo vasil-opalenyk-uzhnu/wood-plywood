@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import styles from './ResetPasswordForm.module.scss';
 import clsx from 'clsx';
 
@@ -5,30 +7,33 @@ import { useResetPasswordForm } from './useResetPasswordForm/useResetPasswordFor
 
 import { InputPassword } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
+import { useFieldError } from '@/shared/lib/i18n';
 
 function ResetPasswordForm() {
+  const { t } = useTranslation(['auth', 'common']);
+  const fieldError = useFieldError();
   const { errors, isPending, register, handleSubmit } = useResetPasswordForm();
 
   return (
     <form className={clsx(styles.root, 'block')} onSubmit={handleSubmit}>
-      <h3>Reset password</h3>
-      <p>Enter a new password</p>
+      <h3>{t('resetPassword.title')}</h3>
+      <p>{t('resetPassword.description')}</p>
       <InputPassword
-        label="Password"
+        label={t('resetPassword.password')}
         required
-        placeholder="••••••••"
+        placeholder={t('common:placeholders.password')}
         {...register('password')}
-        error={errors.password?.message}
+        error={fieldError(errors.password)}
       />
       <InputPassword
-        label="Confirm password"
+        label={t('resetPassword.confirmPassword')}
         required
-        placeholder="••••••••"
+        placeholder={t('common:placeholders.password')}
         {...register('confirmPassword')}
-        error={errors.confirmPassword?.message}
+        error={fieldError(errors.confirmPassword)}
       />
       <Button size="small" type="submit" loading={isPending}>
-        Change password
+        {t('resetPassword.submit')}
       </Button>
     </form>
   );

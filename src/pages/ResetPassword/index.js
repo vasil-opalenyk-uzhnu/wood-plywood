@@ -1,3 +1,3 @@
-import ResetPasswordPage from './ui/ResetPasswordPage/ResetPasswordPage.jsx';
+import { ResetPasswordPageAsync } from './ui/ResetPasswordPage/ResetPasswordPage.async.jsx';
 
-export { ResetPasswordPage };
+export { ResetPasswordPageAsync as ResetPasswordPage };

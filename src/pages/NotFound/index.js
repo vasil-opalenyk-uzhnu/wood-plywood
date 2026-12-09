@@ -1,3 +1,3 @@
-import NotFoundPage from './ui/NotFoundPage/NotFoundPage.jsx';
+import { NotFoundPageAsync } from './ui/NotFoundPage/NotFoundPage.async.jsx';
 
-export { NotFoundPage };
+export { NotFoundPageAsync as NotFoundPage };

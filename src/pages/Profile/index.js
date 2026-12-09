@@ -1,3 +1,3 @@
-import ProfilePage from './ui/ProfilePage/ProfilePage.jsx';
+import { ProfilePageAsync } from './ui/ProfilePage/ProfilePage.async.jsx';
 
-export { ProfilePage };
+export { ProfilePageAsync as ProfilePage };

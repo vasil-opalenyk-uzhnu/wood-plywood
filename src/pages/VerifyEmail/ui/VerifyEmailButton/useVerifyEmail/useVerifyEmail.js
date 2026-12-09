@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 
@@ -6,9 +7,11 @@ import { verifyEmailApi } from '../../../api/verifyEmailApi.js';
 
 import { useLocalizedRoutePath } from '@/shared/lib/routing';
 import { AppRoutes, routePaths } from '@/shared/config';
+import { extractApiErrorMessage } from '@/shared/lib/errors';
 import { toast } from '@/shared/lib/notifications';
 
 export const useVerifyEmail = () => {
+  const { t } = useTranslation('auth');
   const navigate = useNavigate();
   const getLocalizedRoutePath = useLocalizedRoutePath();
   const [searchParams] = useSearchParams();
@@ -26,12 +29,12 @@ export const useVerifyEmail = () => {
   const { mutate, isPending } = useMutation({
     mutationFn: verifyEmailApi.verify,
     enabled: !searchParams.has('token'),
-    onSuccess: (data) => {
-      toast.success(data.message, { id: 'verify-email-success' });
+    onSuccess: () => {
+      toast.success(t('verifyEmail.success'), { id: 'verify-email-success' });
       navigate(getLocalizedRoutePath(routePaths[AppRoutes.LOGIN]), { replace: true });
     },
     onError: (e) => {
-      toast.error(e.response?.data?.error?.message || e.message, { id: 'verify-email-error' });
+      toast.error(extractApiErrorMessage(e), { id: 'verify-email-error' });
     },
   });
 

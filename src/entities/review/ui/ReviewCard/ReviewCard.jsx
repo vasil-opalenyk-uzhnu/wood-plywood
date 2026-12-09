@@ -1,16 +1,18 @@
 import clsx from 'clsx';
 import styles from './ReviewCard.module.scss';
-import { DEFAULT_REVIEW_LOCALE } from './config.js';
-
 import { Rating } from '@/shared/ui/Rating';
 import { Avatar } from '@/shared/ui/Avatar';
 
 import { formatDate } from './formatDate.js';
 
+import { useLocale } from '@/shared/lib/i18n';
+
 function ReviewCard(props) {
-  const { review, className, locale = DEFAULT_REVIEW_LOCALE } = props;
+  const { review, className } = props;
 
   const { author, avatar, rating, title, text, createdAt } = review;
+
+  const locale = useLocale();
 
   return (
     <article className={clsx('block', className, styles.root)}>

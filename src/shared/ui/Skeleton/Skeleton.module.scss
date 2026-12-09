@@ -10,6 +10,11 @@
   animation: skeleton-shimmer 1.4s linear infinite;
 }
 
+.absolute {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
 @keyframes skeleton-shimmer {
   from {
     background-position: 200% 0;

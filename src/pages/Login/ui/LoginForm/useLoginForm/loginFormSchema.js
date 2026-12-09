@@ -1,12 +1,8 @@
 import { z } from 'zod';
 
-export const loginFormSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .min(1, 'Email is required.')
-    .email('Please enter a valid email address.')
-    .toLowerCase(),
+import { emailSchema, requiredPasswordSchema } from '@/shared/lib/validation';
 
-  password: z.string().min(1, 'Password is required.'),
+export const loginFormSchema = z.object({
+  email: emailSchema,
+  password: requiredPasswordSchema,
 });

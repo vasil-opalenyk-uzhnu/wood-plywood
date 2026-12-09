@@ -1,3 +1,3 @@
-import VerifyEmailPage from './ui/VerifyEmailPage/VerifyEmailPage.jsx';
+import { VerifyEmailPageAsync } from './ui/VerifyEmailPage/VerifyEmailPage.async.jsx';
 
-export { VerifyEmailPage };
+export { VerifyEmailPageAsync as VerifyEmailPage };

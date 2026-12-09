@@ -6,12 +6,21 @@ import RequireAuth from './RequireAuth.jsx';
 import RequireGuest from './RequireGuest.jsx';
 import LanguageSyncWrapper from '@/app/providers/router/LanguageSyncWrapper.jsx';
 
-function buildRouteElement({ element, path, layout, hasLocalizedParams, requiresAuth, guestOnly }) {
-  const isFullScreenLoader = layout === null;
+import { PageLoader } from '@/widgets/PageLoader';
+
+function buildRouteElement({
+  element,
+  path,
+  isFullScreenLoader,
+  layout,
+  hasLocalizedParams,
+  requiresAuth,
+  guestOnly,
+}) {
   let routeElement = (
     <Suspense
       key={path}
-      fallback={<div>{`Loading is ${isFullScreenLoader ? 'full' : 'not full'} ...`}</div>}
+      fallback={<PageLoader fullscreen={isFullScreenLoader || layout === null} />}
     >
       <LanguageSyncWrapper hasLocalizedParams={hasLocalizedParams}>{element}</LanguageSyncWrapper>
     </Suspense>

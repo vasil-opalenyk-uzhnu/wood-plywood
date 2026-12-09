@@ -10,17 +10,26 @@ import { AppRoutes, routePaths } from '@/shared/config';
 import { useLocalizedRoutePath } from '@/shared/lib/routing';
 
 function Footer() {
-  const { t } = useTranslation('translation');
+  const { t } = useTranslation('common');
   const getLocalizedPath = useLocalizedRoutePath();
 
   const navLinks = [
-    { href: getLocalizedPath(`${routePaths[AppRoutes.HOME]}/#hero`), label: t('navigation.home') },
-    { href: getLocalizedPath(routePaths[AppRoutes.SHOP]), label: t('navigation.shop') },
+    {
+      href: getLocalizedPath(`${routePaths[AppRoutes.HOME]}/#hero`),
+      label: t('navigation.home'),
+    },
+    {
+      href: getLocalizedPath(`${routePaths[AppRoutes.SHOP]}/#shop`),
+      label: t('navigation.shop'),
+    },
     {
       href: getLocalizedPath(`${routePaths[AppRoutes.HOME]}/#about`),
       label: t('navigation.about'),
     },
-    { href: getLocalizedPath(`${routePaths[AppRoutes.HOME]}/#own`), label: t('navigation.own') },
+    {
+      href: getLocalizedPath(`${routePaths[AppRoutes.HOME]}/#own`),
+      label: t('navigation.own'),
+    },
   ];
 
   return (
@@ -35,7 +44,7 @@ function Footer() {
             order="column"
             variant="secondary"
             links={navLinks}
-            label="NAVIGATION"
+            label={t('navigation.label').toUpperCase()}
             isLabelVisible
           />
         </div>

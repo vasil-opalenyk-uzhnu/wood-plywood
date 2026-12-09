@@ -1,4 +1,5 @@
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { useMutation } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,20 +7,22 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { registerFormSchema } from './registerFormSchema.js';
 import { registerApi } from '../../../api/registerApi.js';
 
+import { extractApiErrorMessage } from '@/shared/lib/errors';
 import { toast } from '@/shared/lib/notifications';
 
 export const useRegisterForm = () => {
+  const { t } = useTranslation('auth');
   const { mutate, isPending } = useMutation({
     mutationFn: registerApi.register,
-    onSuccess: (data) => {
-      toast.success(data.message, { id: 'register-success' });
-      toast.success('Please go to your email inbox and activate your account', {
+    onSuccess: () => {
+      toast.success(t('register.success'), { id: 'register-success' });
+      toast.success(t('register.checkEmail'), {
         id: 'register-info',
       });
       reset();
     },
     onError: (e) => {
-      toast.error(e.response?.data.message || e.message, { id: 'register-error' });
+      toast.error(extractApiErrorMessage(e), { id: 'register-error' });
     },
   });
 

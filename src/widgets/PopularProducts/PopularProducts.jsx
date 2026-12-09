@@ -2,92 +2,46 @@ import { useTranslation } from 'react-i18next';
 
 import styles from './PopularProduct.module.scss';
 
-import { ProductCard } from '@/entities/product/ui';
+import { ProductCardWithAddToCart } from '@/features/add-to-cart';
+
+import { ProductCardSkeleton } from '@/entities/product/ui';
+import { useProducts } from '@/entities/product';
 
 import { Section } from '@/shared/ui/Section';
 import { Button } from '@/shared/ui/Button';
 import { useLocalizedRoutePath } from '@/shared/lib/routing';
-import { AppRoutes, routePaths } from '@/shared/config/index.js';
-
-const unsplash = (photoId) =>
-  `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=936&h=976&q=80`;
-
-const PRODUCTS = [
-  {
-    id: 1,
-    slug: 'oak-board-with-spoons',
-    title: 'Oak Board with Spoons',
-    category: 'Serving Sets',
-    image: unsplash('photo-1685022056255-523278bf43ec'),
-    photographer: 'Matteo Vistocco',
-    price: 2800,
-    stock: 12,
-    rating: 4.8,
-    reviewsCount: 52,
-  },
-  {
-    id: 2,
-    slug: 'walnut-serving-board',
-    title: 'Walnut Serving Board',
-    category: 'Serving Boards',
-    image: unsplash('photo-1638725073353-7fa130c0edc5'),
-    photographer: 'Samantha Fields',
-    price: 1900,
-    oldPrice: null,
-    stock: 3,
-    rating: 4.6,
-    reviewsCount: 18,
-  },
-  {
-    id: 3,
-    slug: 'rustic-butcher-board',
-    title: 'Rustic Butcher Board',
-    category: 'Cutting Boards',
-    image: unsplash('photo-1690983329845-638ec321647d'),
-    photographer: 'Sergey Kotenev',
-    price: 3200,
-    stock: 0,
-    rating: 4.9,
-    reviewsCount: 27,
-  },
-  {
-    id: 4,
-    slug: 'rustic-butcher-board',
-    title: 'Rustic Butcher Board',
-    category: 'Cutting Boards',
-    image: unsplash('photo-1690983329845-638ec321647d'),
-    photographer: 'Sergey Kotenev',
-    price: 3200,
-    stock: 0,
-    rating: 4.9,
-    reviewsCount: 27,
-  },
-];
+import { AppRoutes, routePaths } from '@/shared/config';
+import { useLocale } from '@/shared/lib/i18n';
 
 function PopularProducts() {
-  const { t } = useTranslation('translation');
+  const { t } = useTranslation('home');
+  const locale = useLocale();
+  const { data, isLoading } = useProducts({ sortBy: 'popularity', order: 'asc', limit: 4 }, locale);
   const getLocalizedPath = useLocalizedRoutePath();
-  const handleAddToCart = (product) => {
-    console.log('Added to cart ' + product.id);
-  };
 
   return (
     <Section
       isDecorationVisible={false}
       bodyClassName={styles.body}
-      description={t('home.products.description')}
-      title={t('home.products.title')}
+      description={t('products.description')}
+      title={t('products.title')}
       side="left"
     >
       <ul className={styles.list}>
-        {PRODUCTS.map((product) => (
-          <li key={product.id}>
-            <ProductCard product={product} onAddToCart={handleAddToCart} />
-          </li>
-        ))}
+        {isLoading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <li key={`Skeleton-${i}`}>
+                <ProductCardSkeleton />
+              </li>
+            ))
+          : data?.items?.map((product) => (
+              <li key={product.id}>
+                <ProductCardWithAddToCart product={product} />
+              </li>
+            ))}
       </ul>
-      <Button to={getLocalizedPath(routePaths[AppRoutes.SHOP])} variant="secondary">
-        {t('home.products.button')}
+      <Button to={getLocalizedPath(`${routePaths[AppRoutes.SHOP]}/#shop`)} variant="secondary">
+        {t('products.button')}
       </Button>
     </Section>
   );

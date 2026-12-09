@@ -3,6 +3,7 @@ import { useState, useRef, useId, useEffect } from 'react';
 import styles from './QuickMenu.module.scss';
 
 import UserAvatar from '../UserAvatar/UserAvatar.jsx';
+import Basket from '../Basket/Basket.jsx';
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher.jsx';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher.jsx';
 
@@ -46,6 +47,7 @@ function QuickMenu() {
 
       <div id={panelId} className={styles.panel} inert={!open}>
         <UserAvatar />
+        <Basket />
         <LanguageSwitcher />
         <ThemeSwitcher />
       </div>

@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import styles from './UserSummaryWidthChangeAvatar.module.scss';
 
@@ -11,6 +12,7 @@ import { useMe } from '@/entities/user';
 import { Button } from '@/shared/ui/Button';
 
 function UserSummaryWidthChangeAvatar() {
+  const { t } = useTranslation('profile');
   const { data, isLoading } = useMe();
 
   const { upload, remove, isUploading, isUpdating } = useChangeAvatar();
@@ -43,11 +45,11 @@ function UserSummaryWidthChangeAvatar() {
           loading={uploading}
           onClick={() => inputRef.current?.click()}
         >
-          Change avatar
+          {t('summary.changeAvatar')}
         </Button>
       </div>
       <Button variant="secondary" size="small" fullWidth loading={uploading} onClick={remove}>
-        Remove avatar
+        {t('summary.removeAvatar')}
       </Button>
     </div>
   );

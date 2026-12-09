@@ -1,3 +1,3 @@
-import ForgotPasswordPage from './ui/ForgotPasswordPage/ForgotPasswordPage.jsx';
+import { ForgotPasswordPageAsync } from './ui/ForgotPasswordPage/ForgotPasswordPage.async.jsx';
 
-export { ForgotPasswordPage };
+export { ForgotPasswordPageAsync as ForgotPasswordPage };

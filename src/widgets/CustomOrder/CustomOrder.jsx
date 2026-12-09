@@ -11,7 +11,7 @@ import { Textarea } from '@/shared/ui/Textarea';
 import { Button } from '@/shared/ui/Button';
 
 function CustomOrder() {
-  const { t } = useTranslation('translation');
+  const { t } = useTranslation(['home', 'common']);
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -19,44 +19,39 @@ function CustomOrder() {
   };
 
   return (
-    <Section
-      id="own"
-      order="reverse"
-      title={t('home.order.title')}
-      description={t('home.order.description')}
-    >
+    <Section id="own" order="reverse" title={t('order.title')} description={t('order.description')}>
       <div className={styles.container}>
         <div className={styles.image}>
           <img src={customOrderImage} alt="" width={536} height={560} loading="lazy" />
         </div>
         <form onSubmit={handleSubmit} className={clsx(styles.form, 'block')}>
-          <h3>{t('home.order.form.title')}</h3>
+          <h3>{t('order.form.title')}</h3>
           <Input
-            placeholder={t('home.order.form.name.placeholder')}
-            label={t('home.order.form.name.label')}
+            placeholder={t('common:placeholders.firstName')}
+            label={t('common:yourFirstName')}
             required
             autoComplete="name"
           />
           <Input
-            placeholder={t('home.order.form.surname.placeholder')}
-            label={t('home.order.form.surname.label')}
+            placeholder={t('common:placeholders.lastName')}
+            label={t('common:yourLastName')}
             required
             autoComplete="name"
           />
           <Input
-            placeholder={t('home.order.form.email.placeholder')}
-            label={t('home.order.form.email.label')}
+            placeholder={t('common:placeholders.email')}
+            label={t('common:labels.email')}
             required
             autoComplete="email"
           />
           <Textarea
-            placeholder={t('home.order.form.description.placeholder')}
-            label={t('home.order.form.description.label')}
+            placeholder={t('order.form.description.placeholder')}
+            label={t('order.form.description.label')}
             required
-            hint={t('home.order.form.description.hint')}
+            hint={t('order.form.description.hint')}
           />
-          <Button type="submit" loadingText={t('home.order.form.button.loading')}>
-            {t('home.order.form.button.text')}
+          <Button type="submit" loadingText={t('order.form.button.loading')}>
+            {t('order.form.button.text')}
           </Button>
         </form>
       </div>
