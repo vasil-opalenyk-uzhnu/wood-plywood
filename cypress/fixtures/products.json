@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "6b0aec7c9884f1e1ca64eb47",
+      "slug": "chef-end-grain-cutting-board",
+      "categoryId": "6b094f72b37386080d951d1f",
+      "price": 1650,
+      "stock": 9,
+      "ratingAverage": 2.5,
+      "reviewsCount": 4,
+      "createdAt": "2026-11-28T15:00:12.678Z",
+      "title": "Chef End-Grain Cutting Board",
+      "description": "End-grain oak and ash board finished with food-safe mineral oil and beeswax.",
+      "image": {
+        "id": "6b0af5f19884f1e1ca64eb5d",
+        "url": "https://res.cloudinary.com/daxmwrhhq/image/upload/v1795880433/wood-plywood/images/my2akjhl0xcpjus1foid.jpg",
+        "type": "image",
+        "status": "attached"
+      }
+    }
+  ],
+  "page": 1,
+  "limit": 12,
+  "total": 1,
+  "totalPages": 1,
+  "facets": {
+    "price": {
+      "min": 165000,
+      "max": 165000
+    }
+  }
+}

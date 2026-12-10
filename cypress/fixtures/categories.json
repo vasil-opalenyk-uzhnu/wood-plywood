@@ -1,0 +1,39 @@
+{
+  "categories": [
+    {
+      "id": "6b094e36b37386080d951d1e",
+      "slug": "chairs",
+      "parentId": null,
+      "title": "Chairs",
+      "children": []
+    },
+    {
+      "id": "6b094f72b37386080d951d1f",
+      "slug": "cutting-boards",
+      "parentId": null,
+      "title": "Cutting boards",
+      "children": []
+    },
+    {
+      "id": "6b094fadb37386080d951d20",
+      "slug": "hot-pot-stands",
+      "parentId": null,
+      "title": "Hot pads",
+      "children": []
+    },
+    {
+      "id": "6b094d99b37386080d951d1d",
+      "slug": "tables",
+      "parentId": null,
+      "title": "Tables",
+      "children": []
+    },
+    {
+      "id": "6b094fd9b37386080d951d21",
+      "slug": "toothbrushes",
+      "parentId": null,
+      "title": "Toothbrushes",
+      "children": []
+    }
+  ]
+}
