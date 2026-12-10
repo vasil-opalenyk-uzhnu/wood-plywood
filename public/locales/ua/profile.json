@@ -1,0 +1,43 @@
+{
+  "title": "Мій профіль",
+  "summary": {
+    "changeAvatar": "Змінити аватар",
+    "removeAvatar": "Видалити аватар",
+    "hint": "JPG, PNG або WebP. Найкраще виглядають квадратні зображення.",
+    "verified": "підтверджено",
+    "notVerified": "не підтверджено",
+    "providers": {
+      "email": "пошта",
+      "google": "google"
+    }
+  },
+  "form": {
+    "title": "Особиста інформація",
+    "description": "Підтримуйте свої контактні дані актуальними.",
+    "save": "Зберегти зміни",
+    "change": "Змінити профіль"
+  },
+  "account": {
+    "title": "Акаунт",
+    "description": "Керуйте паролем і доступом до акаунта."
+  },
+  "sessions": {
+    "title": "Активні сесії",
+    "description": "Пристрої, на яких зараз виконано вхід у ваш акаунт.",
+    "thisDevice": "Цей пристрій",
+    "signOutOthers": "Вийти на інших пристроях",
+    "loadError": "Не вдалося завантажити сесії. Спробуйте пізніше.",
+    "browserOnOs": "{{browser}} на {{os}}",
+    "device": "Пристрій: {{device}}",
+    "deviceTypes": {
+      "desktop": "Комп’ютер",
+      "mobile": "Телефон",
+      "tablet": "Планшет",
+      "unknown": "Невідомий"
+    },
+    "activeNow": "Активний зараз",
+    "lastActive": "Остання активність: {{time}}",
+    "revokeSuccess": "Сесію завершено",
+    "revokeOthersSuccess": "Усі інші сесії завершено"
+  }
+}

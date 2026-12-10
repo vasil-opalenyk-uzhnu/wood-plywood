@@ -2,15 +2,15 @@ export const DEFAULT_STOCK_THRESHOLD = 3;
 export const DEFAULT_STOCK_VARIANT = 'base';
 export const DEFAULT_STOCK_STATUSES = {
   in_stock: {
-    label: 'In stock',
+    label: 'inStock',
     colorClass: 'var(--feedback-success-fg)',
   },
   low_stock: {
-    label: 'Low stock',
+    label: 'lowStock',
     colorClass: 'var(--feedback-warning-fg)',
   },
   out_of_stock: {
-    label: 'Out of stock',
+    label: 'outOfStock',
     colorClass: 'var(--feedback-error-fg)',
   },
 };
