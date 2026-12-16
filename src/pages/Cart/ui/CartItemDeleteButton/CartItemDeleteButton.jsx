@@ -10,7 +10,13 @@ function CartItemDeleteButton({ productId }) {
   } = useCartItemDelete(productId);
 
   return (
-    <Button size="small" variant="error" loading={isPending} onClick={() => deleteItem()}>
+    <Button
+      data-cy="cart-item-delete"
+      size="small"
+      variant="error"
+      loading={isPending}
+      onClick={() => deleteItem()}
+    >
       <Icon name="trash" width={12} height={12} />
       Remove
     </Button>

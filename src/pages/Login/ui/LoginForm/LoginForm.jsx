@@ -29,6 +29,7 @@ function LoginForm() {
       <Input
         label={t('common:labels.email')}
         required
+        data-cy="login-email"
         placeholder={t('common:placeholders.email')}
         {...register('email')}
         error={fieldError(errors.email)}
@@ -36,6 +37,7 @@ function LoginForm() {
       <InputPassword
         label={t('common:labels.password')}
         required
+        data-cy="login-password"
         placeholder={t('common:placeholders.password')}
         {...register('password')}
         error={fieldError(errors.password)}
@@ -43,7 +45,7 @@ function LoginForm() {
       <Link to={getLocalizedPath(routePaths[AppRoutes.FORGOT_PASSWORD])}>
         {t('login.forgotPassword')}
       </Link>
-      <Button size="small" type="submit" fullWidth loading={isPending}>
+      <Button data-cy="login-submit" size="small" type="submit" fullWidth loading={isPending}>
         {t('login.submit')}
       </Button>
     </form>
