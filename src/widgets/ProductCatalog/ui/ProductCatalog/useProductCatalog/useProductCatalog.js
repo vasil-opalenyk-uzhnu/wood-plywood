@@ -29,14 +29,17 @@ export const useProductCatalog = () => {
 
   const update = useCallback(
     (patch) => {
-      setSearchParams((prev) => {
-        const current = parseFilters(prev);
-        const changes = typeof patch === 'function' ? patch(current) : patch;
-        const next = { ...current, ...changes };
+      setSearchParams(
+        (prev) => {
+          const current = parseFilters(prev);
+          const changes = typeof patch === 'function' ? patch(current) : patch;
+          const next = { ...current, ...changes };
 
-        if (!('page' in changes)) next.page = 1;
-        return serializeFilters(next, prev);
-      });
+          if (!('page' in changes)) next.page = 1;
+          return serializeFilters(next, prev);
+        },
+        { replace: true },
+      );
     },
     [setSearchParams],
   );
