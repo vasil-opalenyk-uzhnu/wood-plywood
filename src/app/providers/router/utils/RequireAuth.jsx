@@ -3,6 +3,8 @@ import { generatePath, Navigate, useLocation, useParams } from 'react-router';
 import { AppRoutes, routePaths, supportedLngs } from '@/shared/config';
 import { useIsAuthenticated, useIsSessionReady } from '@/entities/session';
 
+import { PageLoader } from '@/widgets/PageLoader';
+
 const fallbackLanguage = supportedLngs[0];
 
 function RequireAuth({ children }) {
@@ -12,7 +14,7 @@ function RequireAuth({ children }) {
   const location = useLocation();
 
   if (!isSessionReady) {
-    return null;
+    return <PageLoader fullscreen />;
   }
 
   if (isAuthenticated) {

@@ -9,7 +9,13 @@ function LogoutButton() {
   const { logout, isLoading } = useLogout();
 
   return (
-    <Button variant="error" size="small" loading={isLoading} onClick={logout}>
+    <Button
+      data-cy="logout-button"
+      variant="error"
+      size="small"
+      loading={isLoading}
+      onClick={logout}
+    >
       {t('actions.signOut')}
     </Button>
   );

@@ -26,7 +26,7 @@ function SessionCard({ session, action }) {
   const { t, i18n } = useTranslation('profile');
 
   return (
-    <div className={styles.root}>
+    <div data-cy="session-card" className={styles.root}>
       <div className={styles.icon}>
         <Icon name={getIcon(session)} width={20} height={20} />
       </div>

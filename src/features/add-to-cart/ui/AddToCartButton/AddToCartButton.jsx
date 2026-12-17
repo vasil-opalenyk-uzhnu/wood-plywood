@@ -28,6 +28,7 @@ function AddToCartButton({ product, className }) {
 
   return (
     <Button
+      data-cy="add-to-cart"
       disabled={disabled}
       loading={isLoading}
       className={className}

@@ -13,7 +13,7 @@ function CartRow(props) {
   const { title, image, price, subtotal } = cartItem;
 
   return (
-    <article className={clsx(styles.root, className, 'block')}>
+    <article data-cy="cart-item" className={clsx(styles.root, className, 'block')}>
       <div className={styles.image}>
         {image?.url ? (
           <img src={image?.url} alt="" width={80} height={80} loading="lazy" />

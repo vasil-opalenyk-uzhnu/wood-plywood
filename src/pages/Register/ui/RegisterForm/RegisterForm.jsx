@@ -28,6 +28,7 @@ function RegisterForm() {
       <Input
         label={t('common:labels.firstName')}
         required
+        data-cy="register-name"
         placeholder={t('common:placeholders.firstName')}
         {...register('firstName')}
         error={fieldError(errors.firstName)}
@@ -35,6 +36,7 @@ function RegisterForm() {
       <Input
         label={t('common:labels.lastName')}
         required
+        data-cy="register-surname"
         placeholder={t('common:placeholders.lastName')}
         {...register('lastName')}
         error={fieldError(errors.lastName)}
@@ -42,6 +44,7 @@ function RegisterForm() {
       <Input
         label={t('common:labels.email')}
         required
+        data-cy="register-email"
         placeholder={t('common:placeholders.email')}
         {...register('email')}
         error={fieldError(errors.email)}
@@ -49,6 +52,7 @@ function RegisterForm() {
       <InputPassword
         label={t('common:labels.password')}
         required
+        data-cy="register-password"
         placeholder={t('common:placeholders.password')}
         {...register('password')}
         error={fieldError(errors.password)}
@@ -56,7 +60,7 @@ function RegisterForm() {
       <Link to={getLocalizedPath(routePaths[AppRoutes.FORGOT_PASSWORD])}>
         {t('login.forgotPassword')}
       </Link>
-      <Button size="small" type="submit" fullWidth loading={isPending}>
+      <Button data-cy="register-submit" size="small" type="submit" fullWidth loading={isPending}>
         {t('register.submit')}
       </Button>
     </form>
