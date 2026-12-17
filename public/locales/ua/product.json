@@ -1,0 +1,46 @@
+{
+  "addToCart": "Додати в кошик",
+  "previousImage": "Попереднє зображення",
+  "nextImage": "Наступне зображення",
+  "showImage": "Показати зображення {{index}} з {{total}}",
+  "quantity": "Кількість",
+  "price": {
+    "current": "Поточна ціна",
+    "original": "Початкова ціна",
+    "discount": "Знижка"
+  },
+  "stock": {
+    "inStock": "В наявності",
+    "lowStock": "Мало в наявності",
+    "outOfStock": "Немає в наявності",
+    "status": "Статус товару: {{status}}"
+  },
+  "specifications": "Характеристики",
+  "specificationsEmpty": "Характеристики порожні",
+  "errorTitle": "Ой, щось пішло не так",
+  "browseToShop": "Повернути до магазину",
+  "goToHome": "На домашню сторінку",
+  "reviews": {
+    "title": "Відгуки покупців",
+    "empty": "Відгуків поки немає",
+    "count_one": "Відгуків: {{count}}",
+    "count_few": "Відгуків: {{count}}",
+    "count_many": "Відгуків: {{count}}",
+    "count_other": "Відгуків: {{count}}",
+    "summary_one": "Оцінка {{average}} з 5, відгуків: {{count}}",
+    "summary_few": "Оцінка {{average}} з 5, відгуків: {{count}}",
+    "summary_many": "Оцінка {{average}} з 5, відгуків: {{count}}",
+    "summary_other": "Оцінка {{average}} з 5, відгуків: {{count}}",
+    "level_one": "Оцінка {{level}}: відгуків — {{count}}",
+    "level_few": "Оцінка {{level}}: відгуків — {{count}}",
+    "level_many": "Оцінка {{level}}: відгуків — {{count}}",
+    "level_other": "Оцінка {{level}}: відгуків — {{count}}",
+    "form": {
+      "titleLabel": "Заголовок відгуку",
+      "titlePlaceholder": "Коротко опишіть ваш досвід",
+      "descriptionLabel": "Відгук",
+      "descriptionPlaceholder": "Розкажіть іншим, що ви думаєте про цей товар...",
+      "submit": "Надіслати відгук"
+    }
+  }
+}

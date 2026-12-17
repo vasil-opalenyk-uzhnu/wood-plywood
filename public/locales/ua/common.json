@@ -1,0 +1,75 @@
+{
+  "loading": "Завантаження сеансу користувача",
+  "placeholders": {
+    "firstName": "Тарас",
+    "lastName": "Шевченко",
+    "email": "tarasshevchenko@gmail.com",
+    "password": "••••••••"
+  },
+  "yourFirstName": "Ваше ім'я",
+  "yourLastName": "Ваше прізвище",
+  "navigation": {
+    "home": "Головна",
+    "shop": "Магазин",
+    "about": "Про нас",
+    "own": "Власний",
+    "label": "Навігація"
+  },
+  "labels": {
+    "email": "Електронна пошта",
+    "password": "Пароль",
+    "firstName": "Ім’я",
+    "lastName": "Прізвище"
+  },
+  "footer": {
+    "description": "Вироби з дерева, створені вручну з любов’ю в невеликій майстерні в Києві. Кожен виріб — унікальний",
+    "copyright": "© 2026 Wood&Plywood. Усі права захищено",
+    "made": "Зроблено з ♥ в Україні"
+  },
+  "ui": {
+    "input": {
+      "showPassword": "Показати пароль",
+      "hidePassword": "Приховати пароль",
+      "clearSearch": "Очистити пошук"
+    },
+    "modal": {
+      "close": "Закрити вікно"
+    },
+    "pagination": {
+      "label": "Сторінки",
+      "previous": "Попередня сторінка",
+      "next": "Наступна сторінка",
+      "page": "Сторінка {{page}}"
+    },
+    "counter": {
+      "decrease": "Зменшити кількість",
+      "increase": "Збільшити кількість"
+    },
+    "rating": {
+      "label": "Оцінка {{value}} з {{max}}",
+      "legend": "Оцінка"
+    },
+    "rangeSlider": {
+      "minimum": "Мінімум",
+      "maximum": "Максимум",
+      "value": "Значення"
+    },
+    "toast": {
+      "close": "Закрити"
+    },
+    "theme": {
+      "toggle": "Змінити тему"
+    },
+    "language": {
+      "switchTo": "Змінити мову на {{language}}"
+    },
+    "quickMenu": {
+      "open": "Відкрити швидке меню",
+      "close": "Закрити швидке меню"
+    }
+  },
+  "actions": {
+    "signOut": "Вийти",
+    "cancel": "Скасувати"
+  }
+}

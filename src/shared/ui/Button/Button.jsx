@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { HashLink } from 'react-router-hash-link';
 import styles from './Button.module.scss';
 import {
   DEFAULT_BUTTON_IS_DISABLED,
@@ -61,7 +61,8 @@ function Button(props) {
     };
 
     return (
-      <Link
+      <HashLink
+        smooth
         to={to}
         className={classes}
         onClick={handleClick}
@@ -71,7 +72,7 @@ function Button(props) {
         {...rest}
       >
         {content}
-      </Link>
+      </HashLink>
     );
   }
 

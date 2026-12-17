@@ -1,0 +1,29 @@
+.root {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--primary-default);
+
+  @include flex-center;
+
+  @include hover {
+    color: var(--primary-hover);
+  }
+
+  @include active {
+    color: var(--primary-active);
+  }
+
+  @include focus {
+    outline: 2px solid var(--accent-default);
+    outline-offset: 2px;
+  }
+}
+
+.count {
+  position: absolute;
+  inset: 0 0 auto auto;
+  translate: 30% -30%;
+  color: var(--feedback-error-fg);
+}

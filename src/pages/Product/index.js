@@ -1,3 +1,3 @@
-import ProductPage from './ProductPage.jsx';
+import { ProductPageAsync } from './ui/ProductPage/ProductPage.async.jsx';
 
-export { ProductPage };
+export { ProductPageAsync as ProductPage };

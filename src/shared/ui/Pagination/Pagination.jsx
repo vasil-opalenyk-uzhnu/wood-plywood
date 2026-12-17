@@ -10,6 +10,9 @@ function Pagination(props) {
     totalPages,
     onChange,
     label,
+    buttonPageLabel,
+    prevPageLabel,
+    nextPageLabel,
     className,
     siblingCount = DEFAULT_PAGINATION_SIBLING_COUNT,
     disabled = DEFAULT_PAGINATION_IS_DISABLED,
@@ -25,7 +28,7 @@ function Pagination(props) {
   };
 
   return (
-    <nav aria-label={label ?? 'Pagination'} className={clsx(styles.root, className)}>
+    <nav aria-label={label} className={clsx(styles.root, className)}>
       <ul className={styles.list}>
         <li>
           <button
@@ -33,7 +36,7 @@ function Pagination(props) {
             className={styles.button}
             onClick={() => goTo(page - 1)}
             disabled={disabled || page <= 1}
-            aria-label="Previous page"
+            aria-label={prevPageLabel}
           >
             <Icon width={20} height={20} name="down" rotate={90} />
           </button>
@@ -59,7 +62,11 @@ function Pagination(props) {
                 })}
                 onClick={() => goTo(item)}
                 disabled={disabled}
-                aria-label={`Page ${item}`}
+                aria-label={
+                  typeof buttonPageLabel === 'function'
+                    ? buttonPageLabel(item)
+                    : `${buttonPageLabel} ${item}`
+                }
                 aria-current={isActive ? 'page' : undefined}
               >
                 {item}
@@ -74,7 +81,7 @@ function Pagination(props) {
             className={styles.button}
             onClick={() => goTo(page + 1)}
             disabled={disabled || page >= totalPages}
-            aria-label="Next page"
+            aria-label={nextPageLabel}
           >
             <Icon width={20} height={20} name="down" rotate={-90} />
           </button>

@@ -1,0 +1,27 @@
+{
+  "title": "Handcrafted wooden goods",
+  "description": "OUR STORE",
+  "showing": "Showing {{show}} of {{all}} products",
+  "reset": "Clear filter",
+  "filters": {
+    "title": "Filter",
+    "searchLabel": "Search text",
+    "searchPlaceholder": "Search...",
+    "category": "Category",
+    "price": "Price"
+  },
+  "sort": {
+    "label": "Sort",
+    "priceFirst": "Low to High",
+    "priceLast": "High to Low",
+    "popularFirst": "Popular first",
+    "popularLast": "Popular last"
+  },
+  "show": "Show",
+  "errors": {
+    "productTitle": "Error while loading products",
+    "categoryTitle": "Error while loading categories",
+    "emptyProducts": "No products",
+    "button": "Attempt to reload"
+  }
+}

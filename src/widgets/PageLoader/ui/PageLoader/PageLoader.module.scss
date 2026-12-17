@@ -1,0 +1,16 @@
+.root {
+  gap: 1rem;
+  padding: 1rem;
+  flex-direction: column;
+  color: var(--secondary-default);
+
+  @include flex-center;
+}
+
+.fullscreen {
+  min-height: 100dvh;
+}
+
+.title {
+  color: currentcolor;
+}

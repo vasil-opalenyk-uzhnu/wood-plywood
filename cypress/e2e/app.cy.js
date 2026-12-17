@@ -1,5 +1,5 @@
 describe('starter app', () => {
-  it('loads the SPA and increments the counter', () => {
+  it('loads the SPA and increments the Counter', () => {
     cy.visit('/');
 
     cy.contains('h1', 'Get started').should('be.visible');

@@ -1,0 +1,43 @@
+{
+  "title": "My Profile",
+  "summary": {
+    "changeAvatar": "Change avatar",
+    "removeAvatar": "Remove avatar",
+    "hint": "JPG, PNG or WebP. Square images look best.",
+    "verified": "verified",
+    "notVerified": "not verified",
+    "providers": {
+      "email": "email",
+      "google": "google"
+    }
+  },
+  "form": {
+    "title": "Personal information",
+    "description": "Keep your contact details up to date.",
+    "save": "Save changes",
+    "change": "Change profile"
+  },
+  "account": {
+    "title": "Account",
+    "description": "Manage your password and account access."
+  },
+  "sessions": {
+    "title": "Active sessions",
+    "description": "Devices currently signed in to your account.",
+    "thisDevice": "This device",
+    "signOutOthers": "Sign out other sessions",
+    "loadError": "Could not load your sessions. Please try again later.",
+    "browserOnOs": "{{browser}} on {{os}}",
+    "device": "{{device}} device",
+    "deviceTypes": {
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "tablet": "Tablet",
+      "unknown": "Unknown"
+    },
+    "activeNow": "Active now",
+    "lastActive": "Last active {{time}}",
+    "revokeSuccess": "The session was signed out",
+    "revokeOthersSuccess": "All other sessions were signed out"
+  }
+}
