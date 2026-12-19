@@ -5,7 +5,7 @@ import { useSwiper } from 'swiper/react';
 
 import styles from './ProductGallery.module.scss';
 
-import { Icon } from '@/shared/ui/icon';
+import { Icon } from '@/shared/ui/Icon';
 
 function GalleryControls(props) {
   const { images, activeIndex } = props;

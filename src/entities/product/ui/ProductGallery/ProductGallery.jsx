@@ -9,7 +9,7 @@ import styles from './ProductGallery.module.scss';
 
 import GalleryControls from './GalleryControls.jsx';
 
-import { Icon } from '@/shared/ui/icon';
+import { Icon } from '@/shared/ui/Icon';
 
 function ProductGallery(props) {
   const { images = [], title, className, defaultIndex = 0, ...rest } = props;
