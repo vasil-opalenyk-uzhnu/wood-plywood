@@ -13,6 +13,10 @@ jobs:
     name: Test and Build
     runs-on: ubuntu-22.04
 
+    env:
+      VITE_API_URL: ${{ secrets.SERVER_API_URL }}
+      VITE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
