@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "npm run lint:js && npm run lint:scss",
+    "lint": "npm run lint:js && npm run lint:style",
     "lint:js": "eslint .",
     "lint:style": "stylelint \"**/*.{css,scss,sass}\"",
     "lint:fix": "eslint . --fix && stylelint \"**/*.{css,scss,sass}\" --fix",
