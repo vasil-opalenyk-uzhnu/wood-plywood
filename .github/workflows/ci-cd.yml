@@ -45,4 +45,6 @@ jobs:
       - name: Deploy frontend
         env:
           DEPLOY_URL: ${{ secrets.RENDER_CLIENT_DEPLOY_HOOK }}
+          VITE_API_URL: ${{ secrets.SERVER_API_URL }}
+          VITE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
         run: curl --fail --silent --show-error "$DEPLOY_URL"
