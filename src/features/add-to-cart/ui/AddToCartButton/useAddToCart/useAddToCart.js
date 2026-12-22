@@ -44,7 +44,7 @@ export const useAddToCart = (product) => {
     onSuccess: (data) => {
       toast.success(t('success'));
 
-      queryClient.invalidateQueries(['cart', locale]);
+      queryClient.setQueryData(['cart', locale], { ...data });
       queryClient.setQueryData(['cartCount'], { count: data.totalQuantity });
     },
   });
